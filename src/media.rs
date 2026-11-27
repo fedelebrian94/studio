@@ -1,0 +1,11 @@
+use super::audio::{Engine,Stereo};
+use std::{fs::OpenOptions,io::BufWriter,path::Path,sync::{Arc,Mutex}};
+use cpal::traits::{DeviceTrait,HostTrait,StreamTrait};
+pub fn export(e:&Engine,path:&Path)->Result<(),String>{
+ let file=OpenOptions::new().create_new(true).write(true).open(path).map_err(|e|e.to_string())?;let mut render=Engine::default();render.data=e.data.clone();render.stems=e.stems.clone();render.rate=e.rate;render.output=e.output;render.speed=e.speed;render.cents=e.cents;render.semitones=e.semitones;render.volume=e.volume;render.mode=e.mode;render.click=e.click;render.bpm=e.bpm;render.gains=e.gains;render.playing=true;
+ let spec=hound::WavSpec{channels:2,sample_rate:render.output as u32,bits_per_sample:16,sample_format:hound::SampleFormat::Int};let mut w=hound::WavWriter::new(BufWriter::new(file),spec).map_err(|e|e.to_string())?;while render.pos<render.data.len() as f64{for s in render.next(){w.write_sample((s*32767.).round() as i16).map_err(|e|e.to_string())?;}}w.finalize().map_err(|e|e.to_string())}
+pub struct Recording{stream:cpal::Stream,buffer:Arc<Mutex<Vec<Stereo>>>,rate:f64}
+impl Recording{pub fn start()->Result<Self,String>{let dev=cpal::default_host().default_input_device().ok_or("Microfono assente")?;let cfg=dev.default_input_config().map_err(|e|e.to_string())?;let n=cfg.channels() as usize;let rate=cfg.sample_rate().0 as f64;let buffer=Arc::new(Mutex::new(Vec::new()));let dest=buffer.clone();
+ macro_rules! open{($ty:ty)=>{dev.build_input_stream(&cfg.clone().into(),move |raw:&[$ty],_|{use cpal::Sample;let mut samples=dest.lock().unwrap();samples.extend(raw.chunks_exact(n).map(|f|[f[0].to_sample::<f32>(),f.get(1).unwrap_or(&f[0]).to_sample::<f32>()]));},|e|eprintln!("{e}"),None)}}
+ let stream=match cfg.sample_format(){cpal::SampleFormat::F32=>open!(f32),cpal::SampleFormat::I16=>open!(i16),cpal::SampleFormat::U16=>open!(u16),_=>return Err("Formato microfono non supportato".into())}.map_err(|e|e.to_string())?;stream.play().map_err(|e|e.to_string())?;Ok(Self{stream,buffer,rate})}
+ pub fn finish(self)->Engine{drop(self.stream);let mut e=Engine::default();e.data=Arc::new(std::mem::take(&mut *self.buffer.lock().unwrap()));e.rate=self.rate;e.output=self.rate;e.volume=1.;e}}

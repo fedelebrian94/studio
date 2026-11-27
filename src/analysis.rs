@@ -1,0 +1,6 @@
+use rustfft::{FftPlanner,num_complex::Complex};
+use super::audio::Engine;
+pub fn notes(e:&Engine)->[f32;88]{at(e,e.pos as usize)}
+pub fn at(e:&Engine,position:usize)->[f32;88]{let n=8192;let mut buf=vec![Complex::default();n];let start=position.min(e.data.len().saturating_sub(n));for (i,f) in (start..e.data.len()).take(n).map(|i|e.sample(i)).enumerate(){let window=0.5-0.5*(std::f32::consts::TAU*i as f32/n as f32).cos();buf[i].re=(f[0]+f[1])*0.5*window;}
+ FftPlanner::new().plan_fft_forward(n).process(&mut buf);let mut levels=[0.;88];for (i,v) in levels.iter_mut().enumerate(){let bin=440.*2f64.powf((i as f64+21.-69.)/12.)*n as f64/e.rate;if bin>=n as f64/2.-1.{continue}let j=bin as usize;*v=(buf[j].norm()*(1.-bin.fract() as f32)+buf[j+1].norm()*bin.fract() as f32)/n as f32;}levels}
+pub fn chord(levels:&[f32;88])->String{let mut pc=[0.;12];for (i,&v) in levels.iter().enumerate(){if i>0 && i<87 && v>levels[i-1] && v>=levels[i+1]{pc[(i+21)%12]+=v;}}let mut best=(0.,String::from("—"));let names=["Do","Do♯","Re","Mi♭","Mi","Fa","Fa♯","Sol","Sol♯","La","Si♭","Si"];for root in 0..12{for (third,quality) in [(3," min"),(4," mag")]{let score=(pc[root]*pc[(root+third)%12]*pc[(root+7)%12]).cbrt();if score>best.0{best=(score,format!("{}{}",names[root],quality));}}}best.1}

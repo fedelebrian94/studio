@@ -1,11 +1,11 @@
 # Studio
 
-Player desktop Windows per studiare musica con loop, rallentamento a tonalità costante e gestione degli stem.
+App desktop Windows per studiare musica con loop, marker, rallentamento a tonalità costante e ascolto di più stem insieme.
 
 ## Compilazione
 
-Richiede Rust e toolchain Windows GNU. Eseguire `cargo build --release`.
+Installare Rust con toolchain Windows GNU, quindi eseguire `cargo build --release`. Font e libreria Rubber Band sono inclusi.
 
-Il progetto usa Rubber Band. Per compilare servono anche `vendor/rubberband/rubberband.dll`, `vendor/rubberband/librubberband.dll.a` e il font `assets/fonts/SpaceGrotesk-SemiBold.ttf`.
+La generazione degli stem richiede Python, Demucs e PyTorch. Configurare `STUDIO_STEM_PYTHON` con il percorso di Python e `STUDIO_STEM_DEVICE` con `cpu` oppure `cuda`.
 
-Questa pubblicazione contiene i sorgenti. Le librerie binarie e il pacchetto installabile saranno aggiunti separatamente.
+Rubber Band è distribuito con la propria licenza in `vendor/rubberband/COPYING`. La licenza del font è in `assets/fonts/OFL.txt`.

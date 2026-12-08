@@ -1,0 +1,47 @@
+ ### ###  ##   ##     ###  ##  #  # ###  ###   ##    ####   ####  ##  ###  ###  ##
+#     #  #  # #  #   #    #  # ## # #  # #  # #  #   #      #    #  # #  #  #  #  #
+#     #  #### #  #    ##  #### # ## #  # ###  #  #   ###    ###  #### ###   #  #  #
+#     #  #  # #  #      # #  # #  # #  # # #  #  #   #      #    #  # #  #  #  #  #
+ ### ### #  #  ##    ###  #  # #  # ###  #  #  ##    ####   #    #  # ###  ###  ##
+
+CIAO SANDRO E FABIO
+=======================================================================
+
+PRIMO GIRO
+  1. Estrai tutto lo ZIP. Tieni Dati accanto ai due EXE.
+  2. Apri "1 - Installa Studio" con Internet. Attendi la conferma.
+     Il primo setup richiede diversi minuti e alcuni GB liberi.
+  3. Da ora basta "2 - Avvia Studio".
+
+IL PEZZO
+  Trascina un file oppure copia un link YouTube e premi
+  "Incolla link YouTube". L'audio si apre direttamente.
+  Clicca sull'onda per scegliere il punto di partenza.
+  SPAZIO suona, ferma e riparte dallo stesso punto.
+  Seleziona una frase trascinando sull'onda, poi SPAZIO per il loop.
+  50% rallenta mantenendo il tono. Trasposizione cambia tonalita'.
+
+LA VISTA
+  Onda piccola: trascina su/giu' per lo zoom, destra/sinistra
+  per spostare la finestrella. I due movimenti si combinano.
+  "Segui cursore" fa scorrere l'onda con la testina al centro.
+  Spostando la panoramica torni alla navigazione manuale.
+  Chiaro e Scuro cambiano il tema.
+
+GLI STRUMENTI
+  "Genera stem" separa voce, batteria, basso, chitarra, piano e altro.
+  Puoi ascoltare l'originale mentre Studio lavora.
+  Scegli uno o piu' strumenti insieme, anche al 50%.
+  La separazione usa NVIDIA se compatibile, altrimenti la CPU.
+
+IL LAVORO
+  "File > Salva progetto" conserva audio, stem, marker e loop.
+  Tieni insieme il JSON e la cartella .media per riaprire il progetto.
+  Audio YouTube e stem temporanei si cancellano alla chiusura.
+  Python, librerie e modello rimangono pronti per le prossime volte.
+
+AGGIORNARE
+  Estrai il nuovo ZIP in una nuova cartella e apri "2 - Avvia Studio".
+  Se viene richiesto, esegui il nuovo "1 - Installa Studio".
+
+                       [ BUONO STUDIO! ]

@@ -97,7 +97,7 @@ impl Desk {
         let rate=self.engine.lock().unwrap().rate;
         let next=selected.iter().map(|p|super::audio::stem_mix::Stem::open(p,rate,self.tracks.original.len())).collect::<Result<Vec<_>,_>>();
         let next=match next{Ok(v)=>v,Err(err)=>{self.status=err;return;}};
-        self.engine.lock().unwrap().change_stems(next);self.roll.clear();self.spectrum=[0.;88];self.tracks.selected=selected;
+        self.engine.lock().unwrap().change_stems(next);self.tracks.selected=selected;
     }
  }
 }
